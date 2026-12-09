@@ -1,8 +1,8 @@
 -- W1
-SELECT m.membership, COUNT(*), ROUND(AVG(cost), 2) FROM trips t JOIN members m group by m.membership;
+SELECT m.membership, COUNT(*), ROUND(SUM(t.cost), 2) FROM trips t JOIN members m ON t.member_id = m.member_id group by m.membership;
 
 -- W2
-SELECT m.first_name, m.last_name, COUNT(*) FROM members m JOIN trips t ON t.member_id = m.member_id GROUP BY m.member_id ORDER BY COUNT(*) DESC;
+SELECT m.first_name, m.last_name, COUNT(*) FROM members m JOIN trips t ON t.member_id = m.member_id GROUP BY m.member_id HAVING COUNT(*) > 10 ORDER BY COUNT(*) DESC;
 
 -- W3
 SELECT t.trip_id, m.last_name, s.name, t.duration_mins FROM trips t JOIN members m ON m.member_id = t.member_id JOIN stations s ON s.station_id = t.start_station WHERE t.duration_mins >60 ORDER BY t.duration_mins DESC;
